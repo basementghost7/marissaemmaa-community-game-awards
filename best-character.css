@@ -257,8 +257,7 @@ body {
 
 .nominee-info h2.long-title {
   white-space: nowrap;
-  font-size: clamp(0.85rem, 1.15vw, 1.15rem);
-  letter-spacing: -0.04em;
+  font-size: clamp(0.8rem, 1vw, 1rem);
 }
 
 .nominee-info p {
