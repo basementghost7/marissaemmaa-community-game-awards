@@ -42,58 +42,8 @@
 
     <section class="nominees">
 
-      <div class="nominee-grid">
-
-        <article class="nominee-card">
-          <div class="nominee-image">
-            <img src="images/daxter.jpeg" alt="Daxter from Jak and Daxter">
-          </div>
-          <div class="nominee-info">
-            <h2>Daxter</h2>
-            <p>Jak and Daxter</p>
-          </div>
-        </article>
-
-        <article class="nominee-card">
-          <div class="nominee-image">
-            <img src="images/agro.jpeg" alt="Agro from Shadow of the Colossus">
-          </div>
-          <div class="nominee-info">
-            <h2>Agro</h2>
-            <p>Shadow of the Colossus</p>
-          </div>
-        </article>
-
-        <article class="nominee-card">
-          <div class="nominee-image">
-            <img src="images/estelle.jpeg" alt="Estelle from Trails in the Sky">
-          </div>
-          <div class="nominee-info">
-            <h2>Estelle</h2>
-            <p>Trails in the Sky</p>
-          </div>
-        </article>
-
-        <article class="nominee-card">
-          <div class="nominee-image">
-            <img src="images/diana.jpeg" alt="Diana from PRAGMATA">
-          </div>
-          <div class="nominee-info">
-            <h2>Diana</h2>
-            <p>PRAGMATA</p>
-          </div>
-        </article>
-
-        <article class="nominee-card">
-          <div class="nominee-image">
-            <img src="images/professor%20tangrowth.jpeg" alt="Professor Tangrowth from Pokopia">
-          </div>
-          <div class="nominee-info">
-            <h2>Professor Tangrowth</h2>
-            <p>Pokopia</p>
-          </div>
-        </article>
-
+      <div class="nominee-grid" id="nominee-grid">
+        <p>Loading nominees...</p>
       </div>
 
     </section>
@@ -110,6 +60,84 @@
 
     <a href="index.html" class="back-top">BACK TO HOMEPAGE ↑</a>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
+  <script>
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    async function loadNominees() {
+      const nomineeGrid = document.getElementById('nominee-grid');
+
+      try {
+        // Find the Best Character award
+        const { data: award, error: awardError } = await supabaseClient
+          .from('awards')
+          .select('id')
+          .eq('slug', 'best-character')
+          .single();
+
+        if (awardError) throw awardError;
+
+        // Retrieve its nominees in their assigned order
+        const { data: nominees, error: nomineesError } = await supabaseClient
+          .from('nominees')
+          .select('name, subtitle, image_path')
+          .eq('award_id', award.id)
+          .order('position', { ascending: true });
+
+        if (nomineesError) throw nomineesError;
+
+        nomineeGrid.replaceChildren();
+
+        nominees.forEach(nominee => {
+          const card = document.createElement('article');
+          card.className = 'nominee-card';
+
+          const imageContainer = document.createElement('div');
+          imageContainer.className = 'nominee-image';
+
+          const image = document.createElement('img');
+          image.src = nominee.image_path;
+          image.alt = `${nominee.name} from ${nominee.subtitle}`;
+          image.loading = 'lazy';
+
+          imageContainer.appendChild(image);
+
+          const info = document.createElement('div');
+          info.className = 'nominee-info';
+
+          const name = document.createElement('h2');
+          name.textContent = nominee.name;
+
+          const subtitle = document.createElement('p');
+          subtitle.textContent = nominee.subtitle;
+
+          info.appendChild(name);
+          info.appendChild(subtitle);
+
+          card.appendChild(imageContainer);
+          card.appendChild(info);
+
+          nomineeGrid.appendChild(card);
+        });
+
+        if (nominees.length === 0) {
+          nomineeGrid.textContent = 'No nominees found.';
+        }
+
+      } catch (error) {
+        console.error('Error loading nominees:', error);
+        nomineeGrid.textContent = 'Unable to load nominees. Please try again later.';
+      }
+    }
+
+    loadNominees();
+  </script>
 
 </body>
 </html>
