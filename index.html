@@ -158,5 +158,15 @@
     <p>Made for the community. <span aria-hidden="true">✦</span></p>
     <a class="back-top" href="#top">Back to top ↑</a>
   </footer>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+</script>
+
 </body>
 </html>
