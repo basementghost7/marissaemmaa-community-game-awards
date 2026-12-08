@@ -87,23 +87,16 @@ a {
 /* Page heading */
 
 .hero {
-  padding: 42px 5% 45px;
+  text-align: center;
+  padding: 70px 20px 45px;
+}
+
+.hero .pretitle {
   text-align: center;
 }
 
-.pretitle {
-  margin: 15px 0 5px;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
 .hero h1 {
-  margin: 0;
-  font-family: "Playfair Display", serif;
-  font-size: 58px;
-  font-weight: 500;
-  font-style: normal;
+  text-align: center;
 }
 
 /* Nominee gallery */
