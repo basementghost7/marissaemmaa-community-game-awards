@@ -26,143 +26,36 @@ body {
   font-family: "DM Sans", sans-serif;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.header {
-  height: 105px;
-  padding: 20px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-}
-
-.wordmark {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  letter-spacing: 2px;
-}
-
-.wordmark span {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 4px;
-}
-
-.wordmark strong {
-  font-family: "Playfair Display", serif;
-  font-size: 19px;
-  font-weight: 600;
-  font-style: normal;
-}
-
-.wordmark small {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-.back-link {
-  color: var(--gold-light);
-  font-size: 11px;
-  letter-spacing: 2px;
+.page {
+  width: 100%;
+  min-height: 100vh;
 }
 
 .hero {
-  padding: 42px 5% 30px;
+  padding: 42px 5% 55px;
   text-align: center;
-}
-
-.eyebrow,
-.pretitle,
-.section-label {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 3px;
 }
 
 .pretitle {
   margin: 15px 0 5px;
   color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
 }
 
 .hero h1 {
-  margin: 0 0 12px;
+  margin: 0;
   font-family: "Playfair Display", serif;
   font-size: 58px;
   font-weight: 500;
   font-style: normal;
 }
 
-.hero h1 em {
-  color: var(--gold);
-  font-style: normal;
-  font-weight: 500;
-}
-
-.intro {
-  max-width: 650px;
-  margin: 0 auto;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin-top: 22px;
-  color: var(--gold-light);
-  font-size: 9px;
-  letter-spacing: 3px;
-}
-
-.divider span {
-  width: 55px;
-  height: 1px;
-  background: var(--gold);
-  opacity: 0.6;
-}
-
 .nominees {
   width: 100%;
   max-width: 1750px;
   margin: 0 auto;
-  padding: 10px 4% 35px;
-}
-
-.section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  margin-bottom: 18px;
-}
-
-.section-label {
-  margin: 0 0 5px;
-}
-
-.section-heading h2 {
-  margin: 0;
-  font-family: "Playfair Display", serif;
-  font-size: 25px;
-  font-weight: 500;
-  font-style: normal;
-}
-
-.section-note {
-  max-width: 280px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
-  text-align: right;
+  padding: 10px 4% 50px;
 }
 
 .nominee-grid {
@@ -178,65 +71,22 @@ a {
   border: 1px solid var(--border);
 }
 
-.art {
-  position: relative;
+.nominee-image {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 40%, rgba(201, 169, 110, 0.19), transparent 65%),
-    linear-gradient(145deg, #343027, #171714 75%);
+  background: #25241f;
 }
 
-.art-two {
-  background:
-    radial-gradient(ellipse at 50% 40%, rgba(154, 165, 143, 0.2), transparent 65%),
-    linear-gradient(145deg, #30352d, #171714 75%);
-}
-
-.art-three {
-  background:
-    radial-gradient(ellipse at 50% 40%, rgba(174, 116, 79, 0.2), transparent 65%),
-    linear-gradient(145deg, #382921, #171714 75%);
-}
-
-.art-four {
-  background:
-    radial-gradient(ellipse at 50% 40%, rgba(111, 153, 184, 0.2), transparent 65%),
-    linear-gradient(145deg, #26323b, #171714 75%);
-}
-
-.art-five {
-  background:
-    radial-gradient(ellipse at 50% 40%, rgba(115, 151, 99, 0.2), transparent 65%),
-    linear-gradient(145deg, #293326, #171714 75%);
-}
-
-.number {
-  position: absolute;
-  top: 14px;
-  left: 15px;
-  color: var(--gold-light);
-  font-family: "Playfair Display", serif;
-  font-size: 15px;
-}
-
-.star {
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  color: var(--gold);
-  font-size: 21px;
-}
-
-.placeholder {
-  color: rgba(229, 207, 159, 0.65);
-  font-size: 9px;
-  letter-spacing: 2px;
-  line-height: 2;
-  text-align: center;
+.nominee-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
 .nominee-info {
@@ -246,13 +96,7 @@ a {
   text-align: center;
 }
 
-.nominee-info small {
-  color: var(--gold);
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-.nominee-info h3 {
+.nominee-info h2 {
   margin: 7px 0 5px;
   font-family: "Playfair Display", serif;
   font-size: 20px;
@@ -266,24 +110,6 @@ a {
   font-size: 11px;
 }
 
-.voting-notice {
-  margin: 22px 0 0;
-  color: var(--muted);
-  font-size: 10px;
-  text-align: center;
-}
-
-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 20px 5%;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1.5px;
-}
-
 @media (max-width: 1000px) {
   .nominee-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -295,21 +121,8 @@ footer {
 }
 
 @media (max-width: 600px) {
-  .header {
-    height: auto;
-    padding: 18px 5%;
-  }
-
-  .wordmark strong {
-    font-size: 14px;
-  }
-
-  .back-link {
-    font-size: 8px;
-  }
-
   .hero {
-    padding: 35px 5% 25px;
+    padding: 35px 5% 35px;
   }
 
   .hero h1 {
@@ -321,17 +134,7 @@ footer {
     gap: 12px;
   }
 
-  .section-heading {
-    display: block;
-  }
-
-  .section-note {
-    margin-top: 10px;
-    text-align: left;
-  }
-
-  footer {
-    flex-direction: column;
-    text-align: center;
+  .nominee-info h2 {
+    font-size: 17px;
   }
 }
